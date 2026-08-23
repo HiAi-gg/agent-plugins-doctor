@@ -22,11 +22,11 @@ See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for detailed architecture docum
 ## Development Commands
 
 ```bash
-# Install dependencies
-bun install
+# From a clean clone, install dependencies and run every quality gate
+bun install --frozen-lockfile && bun run check
 
 # Run all tests
-bun test
+bun run test
 
 # Run specific test file
 bun test tests/integration/full-pipeline.test.ts
@@ -37,14 +37,14 @@ bun run typecheck
 # Lint
 bun run lint
 
-# Format check
-bunx prettier --check .
+# Format check (uses the pinned local Prettier)
+bun run format:check
 
 # Build all packages
 bun run build
 
 # Run the CLI
-./packages/cli/bin/agent-plugins-doctor check .
+bun packages/cli/bin/agent-plugins-doctor check .
 ```
 
 ## Testing Standards
@@ -53,7 +53,7 @@ bun run build
 - Every fixture must have a README explaining its purpose
 - Integration tests verify cross-package compatibility
 - E2E tests use the actual CLI binary
-- Self-hosting test: `./packages/cli/bin/agent-plugins-doctor check .` must exit 0
+- Self-hosting test: `bun packages/cli/bin/agent-plugins-doctor check .` must exit 0
 
 ## Coding Standards
 
@@ -83,11 +83,12 @@ bun run build
 
 Before merging:
 
-- [ ] All tests pass (`bun test`)
+- [ ] Full clean-checkout gate passes (`bun install --frozen-lockfile && bun run check`)
+- [ ] All tests pass (`bun run test`)
 - [ ] Type check passes (`bun run typecheck`)
 - [ ] Lint passes (`bun run lint`)
-- [ ] Prettier check passes (`bunx prettier --check .`)
-- [ ] Self-hosting passes (`./packages/cli/bin/agent-plugins-doctor check .`)
+- [ ] Prettier check passes (`bun run format:check`)
+- [ ] Self-hosting passes (`bun packages/cli/bin/agent-plugins-doctor check .`)
 - [ ] Documentation is updated if behavior changed
 
 ## Compatibility Policy

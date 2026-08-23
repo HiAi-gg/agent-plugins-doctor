@@ -224,11 +224,11 @@ per-code reachability, and the autofix list.
 ## Development
 
 ```bash
-# Install dependencies
-bun install
+# From a clean clone, install dependencies and run every quality gate
+bun install --frozen-lockfile && bun run check
 
-# Run tests (673 tests across 83 files)
-bun test
+# Individual public gates build first, so they also work from a clean checkout
+bun run test
 
 # Type check
 bun run typecheck
@@ -236,12 +236,12 @@ bun run typecheck
 # Lint
 bun run lint
 
-# Build
-bun run build
+# Run all gates: build, typecheck, lint, tests, formatting, strict self-check
+bun run check
 ```
 
-CI (`.github/workflows/ci.yml`) runs install, build, typecheck, lint, and the
-full test suite on Linux, macOS, and Windows.
+CI (`.github/workflows/ci.yml`) runs the same frozen install and unified check
+on Linux, macOS, and Windows.
 
 ## Documentation
 

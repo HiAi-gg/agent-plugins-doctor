@@ -31,12 +31,10 @@ This project adheres to the [Contributor Covenant Code of Conduct](CODE_OF_CONDU
 1. Fork the repository
 2. Create a feature branch: `git checkout -b feature/my-feature`
 3. Make your changes
-4. Run tests: `bun test`
-5. Run type check: `bun run typecheck`
-6. Run lint: `bun run lint`
-7. Commit with a clear message following [Conventional Commits](https://www.conventionalcommits.org/)
-8. Push to your fork: `git push origin feature/my-feature`
-9. Create a Pull Request
+4. Run the complete quality gate: `bun run check`
+5. Commit with a clear message following [Conventional Commits](https://www.conventionalcommits.org/)
+6. Push to your fork: `git push origin feature/my-feature`
+7. Create a Pull Request
 
 ### Pull Request Guidelines
 
@@ -45,7 +43,7 @@ This project adheres to the [Contributor Covenant Code of Conduct](CODE_OF_CONDU
 - **Update documentation** — Update README, AGENTS.md, or docs/ as needed
 - **Follow coding standards** — Use TypeScript strict mode, ES modules, existing code style
 - **No breaking changes** — Unless discussed and approved
-- **Self-hosting must pass** — `./packages/cli/bin/agent-plugins-doctor check .` must exit 0
+- **Self-hosting must pass** — `bun packages/cli/bin/agent-plugins-doctor check .` must exit 0
 
 ## Development Setup
 
@@ -54,14 +52,15 @@ This project adheres to the [Contributor Covenant Code of Conduct](CODE_OF_CONDU
 git clone https://github.com/HiAi-gg/agent-plugins-doctor.git
 cd agent-plugins-doctor
 
-# Install dependencies
-bun install
+# Install dependencies and run every quality gate
+bun install --frozen-lockfile && bun run check
 
-# Run tests
-bun test
+# Public test and typecheck commands build first
+bun run test
+bun run typecheck
 
 # Run the CLI
-./packages/cli/bin/agent-plugins-doctor --help
+bun packages/cli/bin/agent-plugins-doctor --help
 ```
 
 ## Project Structure
@@ -114,7 +113,7 @@ Quick overview:
 Run all tests:
 
 ```bash
-bun test
+bun run test
 ```
 
 ## Documentation

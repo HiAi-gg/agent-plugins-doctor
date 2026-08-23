@@ -27,10 +27,14 @@
     "packages/*"
   ],
   "scripts": {
-    "typecheck": "bun run --filter '*' typecheck",
+    "typecheck:packages": "bun run --filter '*' typecheck",
+    "typecheck": "bun run build && bun run typecheck:packages",
     "lint": "bunx --bun eslint .",
-    "test": "bun test --pass-with-no-tests",
+    "test:packages": "bun test --pass-with-no-tests",
+    "test": "bun run build && bun run test:packages",
+    "format:check": "prettier --check .",
     "build": "bun run --filter '*' build",
+    "check": "bun run build && bun run typecheck:packages && bun run lint && bun run test:packages && bun run format:check && bun packages/cli/bin/agent-plugins-doctor check . --strict",
     "clean": "bun run --filter '*' clean",
     "check:versions": "bun run scripts/check-version-integrity.ts",
     "publish:dry-run": "bun run scripts/publish.ts --dry-run",
@@ -40,6 +44,7 @@
   },
   "devDependencies": {
     "@types/bun": "^1.3.0",
+    "prettier": "3.9.6",
     "typescript": "^5.9.0",
     "eslint": "^9.0.0",
     "@eslint/js": "^9.0.0",
