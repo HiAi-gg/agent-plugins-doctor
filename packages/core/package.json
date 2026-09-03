@@ -1,6 +1,6 @@
 {
   "name": "@agent-plugins-doctor/core",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "description": "Canonical types, spec constants, and path utilities for Agent Plugin Doctor",
   "type": "module",
   "main": "./dist/index.js",

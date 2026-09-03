@@ -5,26 +5,9 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.0.6] - 2026-08-08
-
-### Added
-
-- DOC-7003: Duplicate frontmatter detection (error severity, exit 1)
-- Version integrity check script (`bun run check:versions`)
-- External TypeScript consumer verification
-
-### Fixed
-
-- ECO-002: Doctor now detects duplicate YAML frontmatter blocks in SKILL.md
-- ECO-010: Public SDK types fixed, isPluginLoadError exported
-- ECO-006: Release publishing integrity verified
-
-### Changed
-
-- CLI version now sourced from package.json (no hardcoded literal)
-- npm umbrella package includes vendored .d.ts for self-contained types
-
 ## [Unreleased]
+
+## [0.0.7] - 2026-09-03
 
 ### Added
 
@@ -44,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and fail. The test now asserts the behavior deterministically: after
   warming the cache, a reload of unchanged files produces zero additional
   cache misses (nothing is re-parsed) and increases the hit count.
+- Clean-checkout quality gates are reliable (`fix: make clean-checkout quality
+gates reliable`).
 
 ### Changed
 
@@ -67,6 +52,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   planning docs (ROADMAP, RISK_ASSESSMENT, REPOSITORY_AUDIT,
   DUPLICATION_ANALYSIS) are flagged as historical records of the v0.1.0-era
   plan. No source, rules, tests, package versions, or architecture changed.
+
+## [0.0.6] - 2026-08-08
+
+### Added
+
+- DOC-7003: Duplicate frontmatter detection (error severity, exit 1)
+- Version integrity check script (`bun run check:versions`)
+- External TypeScript consumer verification
+
+### Fixed
+
+- ECO-002: Doctor now detects duplicate YAML frontmatter blocks in SKILL.md
+- ECO-010: Public SDK types fixed, isPluginLoadError exported
+- ECO-006: Release publishing integrity verified
+
+### Changed
+
+- CLI version now sourced from package.json (no hardcoded literal)
+- npm umbrella package includes vendored .d.ts for self-contained types
 
 ## [0.0.4] - 2026-08-08
 

@@ -33,17 +33,17 @@ ships curated plugins that pass Doctor's checks.
 ## Quick Start
 
 ```bash
-# Check a plugin (current release 0.0.6)
-npx @hiai-gg/agent-plugins-doctor@0.0.6 check ./my-plugin
+# Check a plugin (current release 0.0.7)
+npx @hiai-gg/agent-plugins-doctor@0.0.7 check ./my-plugin
 
 # Preview safe fixes without touching your files
-npx @hiai-gg/agent-plugins-doctor@0.0.6 fix ./my-plugin --dry-run
+npx @hiai-gg/agent-plugins-doctor@0.0.7 fix ./my-plugin --dry-run
 
 # Apply the safe fixes
-npx @hiai-gg/agent-plugins-doctor@0.0.6 fix ./my-plugin --yes
+npx @hiai-gg/agent-plugins-doctor@0.0.7 fix ./my-plugin --yes
 
 # Generate a report
-npx @hiai-gg/agent-plugins-doctor@0.0.6 report ./my-plugin --format markdown
+npx @hiai-gg/agent-plugins-doctor@0.0.7 report ./my-plugin --format markdown
 ```
 
 Or install globally and run the `agent-plugins-doctor` binary:
