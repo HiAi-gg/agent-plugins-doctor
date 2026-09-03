@@ -1,0 +1,42 @@
+.github/ISSUE_TEMPLATE/bug_report.md
+  h_c4ebb69e7d3702 33
+CHANGELOG.md
+  h_c4ebb69e7d3702 10-11,30-31,56-74
+README.md
+  h_c4ebb69e7d3702 36-37,40,43,46
+SECURITY.md
+  h_c4ebb69e7d3702 9
+docs/RELEASING.md
+  h_c4ebb69e7d3702 5
+package.json
+  h_c4ebb69e7d3702 3
+packages/cli/package.json
+  h_c4ebb69e7d3702 3,37-41
+packages/compatibility/package.json
+  h_c4ebb69e7d3702 3,34
+packages/core/package.json
+  h_c4ebb69e7d3702 3
+packages/npm/package.json
+  h_c4ebb69e7d3702 3
+packages/parser/package.json
+  h_c4ebb69e7d3702 3,34
+packages/report/package.json
+  h_c4ebb69e7d3702 3,34
+packages/rules/package.json
+  h_c4ebb69e7d3702 3,34-36
+plugin.json
+  h_c4ebb69e7d3702 4
+tests/integration/core-parser.test.ts
+  h_c4ebb69e7d3702 11,168-170
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.0",
+  "base_commit_sha": "01950c322e89ad9480d91e0eb33291b3b0ec73e7",
+  "prompts": {},
+  "humans": {
+    "h_c4ebb69e7d3702": {
+      "author": "vlgalib <vlgalib@users.noreply.github.com>"
+    }
+  }
+}
