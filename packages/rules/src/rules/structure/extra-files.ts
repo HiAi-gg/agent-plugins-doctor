@@ -84,7 +84,10 @@ export const extraFilesRule: Rule = {
 
     const diagnostics = [];
     for (const entry of entries) {
-      if (EXPECTED_ENTRIES.has(entry)) continue;
+      // Version 1.0.0 has no hooks component.
+      const known =
+        entry !== 'hooks.json' || ctx.plugin?.specVersion !== '1.0.0';
+      if (known && EXPECTED_ENTRIES.has(entry)) continue;
       if (entry.startsWith('.') && entry !== '.') continue; // dotfiles
       let isDir = false;
       try {

@@ -59,3 +59,32 @@ test('1.1.0 JSON contract and isolated component failures', async () => {
     cleanup(dir);
   }
 });
+
+test('hooks.json in a 1.0.0 plugin stays an unexpected file', async () => {
+  const dir = makeTempDir();
+  try {
+    writeFileSync(
+      join(dir, 'plugin.json'),
+      JSON.stringify(
+        {
+          $schema: 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json',
+          name: 'sample',
+        },
+        null,
+        2,
+      ) + '\n',
+    );
+    writeFileSync(join(dir, 'hooks.json'), '{\n  "hooks": {}\n}\n');
+    const { exitCode, stdout } = await runCli(['check', dir, '--json']);
+    expect(exitCode).toBe(0);
+    expect(JSON.parse(stdout).diagnostics).toEqual([
+      expect.objectContaining({
+        code: 'DOC-5003',
+        file: 'hooks.json',
+        severity: 'info',
+      }),
+    ]);
+  } finally {
+    cleanup(dir);
+  }
+});
