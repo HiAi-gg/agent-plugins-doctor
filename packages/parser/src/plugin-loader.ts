@@ -395,10 +395,11 @@ async function loadPluginInternal(
     if (!strict) recordMcpLoadError(error, diagnostics);
   }
 
-  // Inspect portable hooks without executing handlers.
+  // Inspect portable hooks without executing handlers. Version 1.0.0 has no
+  // hooks component, so there hooks.json is only an unexpected file (DOC-5003).
   try {
     const file = resolvePluginPath(rootDir, './hooks.json');
-    if (existsSync(file)) {
+    if (specVersion !== '1.0.0' && existsSync(file)) {
       if (specVersion !== '1.1.0' || !statSync(file).isFile())
         throw new Error();
       const validate = validator11('hooks');
