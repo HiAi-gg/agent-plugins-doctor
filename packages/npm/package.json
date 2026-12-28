@@ -1,6 +1,6 @@
 {
   "name": "@hiai-gg/agent-plugins-doctor",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "description": "Diagnose and fix Agent Plugins",
   "type": "module",
   "license": "MIT",
@@ -36,7 +36,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "bin/",
-    "dist/"
+    "dist/",
+    "SCHEMA-LICENSE.txt"
   ],
   "engines": {
     "node": ">=18.0.0"

@@ -2,7 +2,7 @@
 
 How to cut a release of Agent Plugin Doctor. The checklist in
 [AGENTS.md](../AGENTS.md) is the condensed version; this document is the full
-procedure. It covers every release (the current version is 0.0.7).
+procedure. It covers every release (the current version is 0.0.8).
 
 ## 1. Version Bump
 

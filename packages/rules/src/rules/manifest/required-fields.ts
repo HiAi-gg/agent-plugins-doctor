@@ -19,7 +19,7 @@ export const requiredFieldsRule: Rule = {
   name: 'Manifest required fields',
   category: 'spec',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'plugin.json must contain the required fields $schema and name (§5.2).',
   enabledByDefault: true,

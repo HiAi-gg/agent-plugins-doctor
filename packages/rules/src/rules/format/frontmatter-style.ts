@@ -58,7 +58,7 @@ export const frontmatterStyleRule: Rule = {
   name: 'Frontmatter style',
   category: 'format',
   severity: 'info',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'SKILL.md frontmatter should use LF line endings, no trailing whitespace, and proper delimiters.',
   enabledByDefault: true,

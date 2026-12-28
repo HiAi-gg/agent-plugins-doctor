@@ -18,7 +18,7 @@ export const jsonFormattingRule: Rule = {
   name: 'JSON formatting',
   category: 'format',
   severity: 'info',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'JSON files should be formatted with 2-space indentation and a trailing newline.',
   enabledByDefault: true,

@@ -13,7 +13,7 @@ export const descriptionLengthRule: Rule = {
   name: 'Skill description length',
   category: 'skills',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description: `Skill descriptions must not exceed ${DESCRIPTION_MAX_LENGTH} characters.`,
   enabledByDefault: true,
 

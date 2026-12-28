@@ -1,3 +1,4 @@
+import { validator11 } from './v11.js';
 import {
   existsSync,
   readdirSync,
@@ -380,12 +381,40 @@ async function loadPluginInternal(
     const mcpPath = resolvePluginPath(rootDir, './mcp.json');
     mcpConfig = parseMcp(mcpPath, options.cache);
     if (mcpConfig !== undefined) {
+      if (
+        specVersion &&
+        resolveSpecVersion(mcpConfig.$schema)?.version !== specVersion
+      ) {
+        throw new Error('mcp.json schema version must match plugin.json');
+      }
       loaded.mcpConfig = true;
       diagnostics.push(...(mcpConfig.serverDiagnostics ?? []));
     }
   } catch (error) {
     mcpConfig = undefined;
     if (!strict) recordMcpLoadError(error, diagnostics);
+  }
+
+  // Inspect portable hooks without executing handlers. Version 1.0.0 has no
+  // hooks component, so there hooks.json is only an unexpected file (DOC-5003).
+  try {
+    const file = resolvePluginPath(rootDir, './hooks.json');
+    if (specVersion !== '1.0.0' && existsSync(file)) {
+      if (specVersion !== '1.1.0' || !statSync(file).isFile())
+        throw new Error();
+      const validate = validator11('hooks');
+      if (!validate(JSON.parse(readFileSync(file, 'utf8')))) throw new Error();
+    }
+  } catch {
+    diagnostics.push({
+      code: 'DOC-8001',
+      severity: 'error',
+      ruleId: 'parser',
+      category: 'spec',
+      file: 'hooks.json',
+      message:
+        'Expected a readable hooks.json matching the Agent Plugins 1.1.0 schema and manifest.',
+    });
   }
 
   // 5. Discover skills and extensions. Skill load failures are collected into

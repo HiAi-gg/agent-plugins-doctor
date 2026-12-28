@@ -25,7 +25,7 @@ ships curated plugins that pass Doctor's checks.
 ## What Doctor Does
 
 - **Validate** — checks `plugin.json`, `mcp.json`, and `SKILL.md` files against
-  the official Agent Plugins v1.0.0 specification
+  the Agent Plugins 1.0.0 and 1.1.0 schemas
 - **Diagnose** — explains what is wrong and why, with stable diagnostic codes
 - **Safely fix** — applies 12 automatic fixes for common issues; preview every
   change with `--dry-run` first
@@ -33,17 +33,17 @@ ships curated plugins that pass Doctor's checks.
 ## Quick Start
 
 ```bash
-# Check a plugin (current release 0.0.7)
-npx @hiai-gg/agent-plugins-doctor@0.0.7 check ./my-plugin
+# Check a plugin (current release 0.0.8)
+npx @hiai-gg/agent-plugins-doctor@0.0.8 check ./my-plugin
 
 # Preview safe fixes without touching your files
-npx @hiai-gg/agent-plugins-doctor@0.0.7 fix ./my-plugin --dry-run
+npx @hiai-gg/agent-plugins-doctor@0.0.8 fix ./my-plugin --dry-run
 
 # Apply the safe fixes
-npx @hiai-gg/agent-plugins-doctor@0.0.7 fix ./my-plugin --yes
+npx @hiai-gg/agent-plugins-doctor@0.0.8 fix ./my-plugin --yes
 
 # Generate a report
-npx @hiai-gg/agent-plugins-doctor@0.0.7 report ./my-plugin --format markdown
+npx @hiai-gg/agent-plugins-doctor@0.0.8 report ./my-plugin --format markdown
 ```
 
 Or install globally and run the `agent-plugins-doctor` binary:
@@ -87,7 +87,7 @@ with verified clients, and provides safe automatic fixes.
 
 ## Features
 
-- **Specification Validation** — Validates plugin.json, mcp.json, and SKILL.md files against the official Agent Plugins v1.0.0 specification
+- **Specification Validation** — Validates plugin.json, mcp.json, and SKILL.md files against the Agent Plugins 1.0.0 and 1.1.0 schemas
 - **Security Auditing** — Detects embedded secrets, path traversal, and symlink escapes
 - **Compatibility Checking** — Checks compatibility with VS Code, Cursor, GitHub Copilot, ChatGPT & Codex, and Kiro
 - **Safe Auto-Fixes** — 12 automatic fixes for common issues like formatting, missing fields, and naming mismatches
@@ -167,11 +167,21 @@ monorepo. See [docs/SDK.md](https://github.com/HiAi-gg/agent-plugins-doctor/blob
 
 ## Supported Specifications
 
-- Agent Plugins v1.0.0
+- Agent Plugins 1.0.0 and [1.1.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.1.0.md) (since 0.0.8, with `hooks.json`).
 - Agent Skills (via agentskills.io)
 - MCP (Model Context Protocol)
 
+### Checking 1.1.0
+
+```sh
+npx @hiai-gg/agent-plugins-doctor@0.0.8 check ./path/to/plugin --json
+```
+
+Read `plugin.specVersion`, `diagnostics` and `summary.counts` even on validation failure. DOC-8001 identifies invalid portable hooks.json, DOC-3007 covers MCP document errors including a version mismatch. A broken component does not suppress diagnostics for the others. Validation uses bundled schemas and never executes hooks. A successful schema check does not establish client runtime support.
+
 ## Supported Clients
+
+The compatibility profiles below describe the 1.0.0 baseline. They do not certify 1.1.0 hook support.
 
 | Client          | Skills | MCP stdio | MCP Streamable HTTP | MCP SSE |
 | --------------- | ------ | --------- | ------------------- | ------- |
@@ -195,7 +205,7 @@ See [docs/BUILDER_INTEGRATION.md](https://github.com/HiAi-gg/agent-plugins-docto
 
 ## Diagnostic Codes
 
-Doctor uses 36 stable diagnostic codes:
+Doctor uses 37 stable diagnostic codes:
 
 - `DOC-1xxx` — Manifest & spec conformance
 - `DOC-2xxx` — Skills
@@ -204,8 +214,9 @@ Doctor uses 36 stable diagnostic codes:
 - `DOC-5xxx` — Structure & packaging
 - `DOC-6xxx` — Compatibility
 - `DOC-7xxx` — Format & quality
+- `DOC-8xxx` — Portable hooks
 
-Of the 36 codes, 25 are reachable from the public CLI (7 of them emitted by
+Of the 37 codes, 26 are reachable from the public CLI (8 of them emitted by
 the parser during load), 10 fire only through the SDK, and 1 (`DOC-6002`) is
 intentionally dormant under v1.0.0.
 
@@ -259,7 +270,7 @@ See [CONTRIBUTING.md](https://github.com/HiAi-gg/agent-plugins-doctor/blob/main/
 
 ## License
 
-MIT © HiAI
+MIT © HiAi
 
 ## Links
 

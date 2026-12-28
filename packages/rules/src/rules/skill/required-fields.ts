@@ -12,7 +12,7 @@ export const requiredFieldsRule: Rule = {
   name: 'Skill required fields',
   category: 'skills',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description: 'SKILL.md frontmatter must contain name and description.',
   enabledByDefault: true,
 

@@ -12,7 +12,7 @@ export const invalidServerEntryRule: Rule = {
   name: 'Invalid MCP server entry',
   category: 'mcp',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'Every mcp.json server entry must conform to mcp.schema.json; an invalid entry is preserved as null and reported, never silently dropped.',
   enabledByDefault: true,

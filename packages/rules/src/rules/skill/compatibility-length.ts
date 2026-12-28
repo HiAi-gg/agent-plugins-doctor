@@ -13,7 +13,7 @@ export const compatibilityLengthRule: Rule = {
   name: 'Skill compatibility length',
   category: 'skills',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description: `Skill compatibility must not exceed ${COMPATIBILITY_MAX_LENGTH} characters when present.`,
   enabledByDefault: true,
 

@@ -20,7 +20,7 @@ export const schemaMatchRule: Rule = {
   name: 'Manifest schema match',
   category: 'spec',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'plugin.json $schema must be the expected schema URL for the spec version.',
   enabledByDefault: true,

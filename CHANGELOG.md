@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.0.8] - 2026-12-28
+
+### Added
+
+- Agent Plugins 1.1.0: Doctor validates manifests, `mcp.json` and portable
+  `hooks.json` with bundled schemas, offline. It never runs a hook.
+- `DOC-8001` (error) reports an invalid `hooks.json`. Other components are
+  still checked. Plugins that target 1.0.0 give the same results as before.
+
 ## [0.0.7] - 2026-09-03
 
 ### Added

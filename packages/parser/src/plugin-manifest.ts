@@ -1,3 +1,4 @@
+import { schemas11, validator11 } from './v11.js';
 import { readFileSync } from 'node:fs';
 import {
   getCurrentSpecVersion,
@@ -26,6 +27,9 @@ const PERMITTED_TOP_LEVEL_FIELDS = new Set([
   'repository',
   'license',
   'keywords',
+  'displayName',
+  'privacyPolicyUrl',
+  'termsOfServiceUrl',
   'extensions',
 ]);
 
@@ -101,7 +105,10 @@ export function parsePluginManifest(
   }
 
   // 3. Validate against the vendored plugin.schema.json, collecting every error
-  const validate = getPluginManifestValidator();
+  const validate =
+    schemaUrl === schemas11.plugin.$id
+      ? validator11('plugin')
+      : getPluginManifestValidator();
   if (validate(data)) {
     return data as PluginManifest;
   }
@@ -187,5 +194,5 @@ function hasInvalidExtensions(data: unknown): boolean {
 
 /** The clear, actionable message for an unsupported `$schema` version. */
 function unsupportedVersionMessage(schemaUrl: string): string {
-  return `Plugin targets ${schemaUrl}, but Doctor validates Agent Plugins v${getCurrentSpecVersion().version}. Update your plugin or use a Doctor version that supports this schema.`;
+  return `Plugin targets ${schemaUrl}, but Doctor validates Agent Plugins v${getCurrentSpecVersion().version} and v1.1.0. Update your plugin or use a Doctor version that supports this schema.`;
 }

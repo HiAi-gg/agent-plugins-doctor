@@ -14,7 +14,7 @@ export const nameMatchRule: Rule = {
   name: 'Skill name matches directory',
   category: 'skills',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'The skill name in SKILL.md frontmatter must match its directory name.',
   enabledByDefault: true,

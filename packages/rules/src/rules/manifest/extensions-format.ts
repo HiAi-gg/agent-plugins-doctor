@@ -17,7 +17,7 @@ export const extensionsFormatRule: Rule = {
   name: 'Extensions format',
   category: 'spec',
   severity: 'warning',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'extensions must be an object keyed by reverse-domain namespaces with object values (§8.1, §8.2).',
   enabledByDefault: true,

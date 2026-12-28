@@ -23,7 +23,7 @@ export const headerValidationRule: Rule = {
   name: 'Header validation',
   category: 'mcp',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'Headers must be string values with unique case-insensitive names.',
   enabledByDefault: true,

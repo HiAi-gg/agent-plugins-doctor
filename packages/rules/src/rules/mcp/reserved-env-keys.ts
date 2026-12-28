@@ -20,7 +20,7 @@ export const reservedEnvKeysRule: Rule = {
   name: 'Reserved env keys',
   category: 'mcp',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'The plugin runtime reserves PLUGIN_ROOT and PLUGIN_DATA; env must not override them.',
   enabledByDefault: true,
