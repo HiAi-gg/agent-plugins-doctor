@@ -207,7 +207,7 @@ See [docs/BUILDER_INTEGRATION.md](https://github.com/HiAi-gg/agent-plugins-docto
 
 ## Diagnostic Codes
 
-Doctor uses 36 stable diagnostic codes:
+Doctor uses 37 stable diagnostic codes:
 
 - `DOC-1xxx` — Manifest & spec conformance
 - `DOC-2xxx` — Skills
@@ -216,8 +216,9 @@ Doctor uses 36 stable diagnostic codes:
 - `DOC-5xxx` — Structure & packaging
 - `DOC-6xxx` — Compatibility
 - `DOC-7xxx` — Format & quality
+- `DOC-8xxx` — Portable hooks
 
-Of the 36 codes, 25 are reachable from the public CLI (7 of them emitted by
+Of the 37 codes, 26 are reachable from the public CLI (8 of them emitted by
 the parser during load), 10 fire only through the SDK, and 1 (`DOC-6002`) is
 intentionally dormant under v1.0.0.
 

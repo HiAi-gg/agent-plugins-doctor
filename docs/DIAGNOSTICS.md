@@ -131,13 +131,14 @@ Legend:
 | DOC-7001 | format        | info             | yes     | disk (rule-level)                           | Non-canonical JSON formatting    |
 | DOC-7002 | format        | info             | yes     | disk (rule-level)                           | Frontmatter style issues         |
 | DOC-7003 | format        | error            | no      | disk (rule-level)                           | Duplicate frontmatter block      |
+| DOC-8001 | spec          | error            | no      | disk (parser-level)                         | Invalid portable hooks           |
 
 ### Disk-reachable (public CLI)
 
 DOC-1004, DOC-1005, DOC-1008, DOC-1009, DOC-1010, DOC-2001, DOC-2003,
 DOC-2004, DOC-2005, DOC-2006, DOC-2099, DOC-3002, DOC-3005, DOC-3006,
 DOC-3007, DOC-3008, DOC-4001, DOC-4002, DOC-4003, DOC-5001, DOC-5002,
-DOC-5003, DOC-7001, DOC-7002, DOC-7003 — 25 codes.
+DOC-5003, DOC-7001, DOC-7002, DOC-7003, DOC-8001 — 26 codes.
 
 ### Parser-level (disk-reachable)
 
@@ -973,6 +974,15 @@ examples without surrounding delimiters.
 
 ---
 
+## Portable hooks (DOC-8xxx)
+
+### DOC-8001: Invalid portable hooks
+
+The parser could not safely read hooks.json or validate it against the local
+1.1.0 hooks schema with a matching manifest. Check the file type, JSON,
+schema identifier and handler definitions. Other components are still checked.
+No handler is executed and no automatic fix is offered.
+
 ## Summary
 
 | Range     | Count  | Severities                              | With fixes |
@@ -984,15 +994,15 @@ examples without surrounding delimiters.
 | DOC-5xxx  | 3      | 2 error, 1 info                         | 1          |
 | DOC-6xxx  | 2      | 1 error, 1 warning                      | 1          |
 | DOC-7xxx  | 3      | 2 info, 1 error                         | 2          |
-| **Total** | **36** | 26 error, 4 warning, 3 critical, 3 info | 12         |
+| DOC-8xxx  | 1      | 1 error                                 | 0          |
+| **Total** | **37** | 27 error, 4 warning, 3 critical, 3 info | 12         |
 
-`DOC-1008`, `DOC-1009`, `DOC-1010`, `DOC-2099`, `DOC-3007`, `DOC-3008`, and
-`DOC-4002` (7 of the 25 errors/critical across the DOC-1xxx, DOC-2xxx,
-DOC-3xxx, and DOC-4xxx rows) are emitted by the parser, not by a rule. See
+`DOC-1008`, `DOC-1009`, `DOC-1010`, `DOC-2099`, `DOC-3007`, `DOC-3008`, `DOC-4002` and
+`DOC-8001` are emitted by the parser. See
 [RULES.md](RULES.md) for the rule implementations behind the remaining codes
 and [SPEC_SUPPORT.md](SPEC_SUPPORT.md) for coverage details.
 
-By reachability: 24 codes are disk-reachable (7 of them parser-level), 10 are
+By reachability: 26 codes are disk-reachable (8 of them parser-level), 10 are
 SDK-only, and 1 (`DOC-6002`) is intentionally dead under the v1.0.0 default
 configuration. This catalog's
 [Diagnostic Reachability](#diagnostic-reachability) table is the authoritative
