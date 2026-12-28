@@ -33,17 +33,17 @@ ships curated plugins that pass Doctor's checks.
 ## Quick Start
 
 ```bash
-# Check a plugin (current release 0.0.7)
-npx @hiai-gg/agent-plugins-doctor@0.0.7 check ./my-plugin
+# Check a plugin (current release 0.0.8)
+npx @hiai-gg/agent-plugins-doctor@0.0.8 check ./my-plugin
 
 # Preview safe fixes without touching your files
-npx @hiai-gg/agent-plugins-doctor@0.0.7 fix ./my-plugin --dry-run
+npx @hiai-gg/agent-plugins-doctor@0.0.8 fix ./my-plugin --dry-run
 
 # Apply the safe fixes
-npx @hiai-gg/agent-plugins-doctor@0.0.7 fix ./my-plugin --yes
+npx @hiai-gg/agent-plugins-doctor@0.0.8 fix ./my-plugin --yes
 
 # Generate a report
-npx @hiai-gg/agent-plugins-doctor@0.0.7 report ./my-plugin --format markdown
+npx @hiai-gg/agent-plugins-doctor@0.0.8 report ./my-plugin --format markdown
 ```
 
 Or install globally and run the `agent-plugins-doctor` binary:
@@ -167,16 +167,14 @@ monorepo. See [docs/SDK.md](https://github.com/HiAi-gg/agent-plugins-doctor/blob
 
 ## Supported Specifications
 
-- Agent Plugins 1.0.0 and [1.1.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.1.0.md) in this source tree. Published 0.0.7 targets 1.0.0.
+- Agent Plugins 1.0.0 and [1.1.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.1.0.md) (since 0.0.8, with `hooks.json`).
 - Agent Skills (via agentskills.io)
 - MCP (Model Context Protocol)
 
-### Checking 1.1.0 locally
-
-After installing dependencies and running `bun run build` in this repository:
+### Checking 1.1.0
 
 ```sh
-bun packages/cli/bin/agent-plugins-doctor check ./path/to/plugin --json
+npx @hiai-gg/agent-plugins-doctor@0.0.8 check ./path/to/plugin --json
 ```
 
 Read `plugin.specVersion`, `diagnostics` and `summary.counts` even on validation failure. DOC-8001 identifies invalid portable hooks.json, DOC-3007 covers MCP document errors including a version mismatch. A broken component does not suppress diagnostics for the others. Validation uses bundled schemas and never executes hooks. A successful schema check does not establish client runtime support.

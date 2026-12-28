@@ -6,7 +6,7 @@
 | ------- | ------------------ |
 | 0.0.x   | :white_check_mark: |
 
-The current release is **0.0.7**. The 0.0.x line is supported; there is no
+The current release is **0.0.8**. The 0.0.x line is supported; there is no
 0.1.x line (the pre-publication planning version was renumbered to 0.0.x
 before the first npm release).
 
