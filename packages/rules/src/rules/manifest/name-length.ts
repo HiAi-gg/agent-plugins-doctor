@@ -13,7 +13,7 @@ export const nameLengthRule: Rule = {
   name: 'Plugin name length',
   category: 'spec',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description: `Plugin names must not exceed ${NAME_MAX_LENGTH} characters.`,
   enabledByDefault: true,
 

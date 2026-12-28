@@ -25,7 +25,7 @@ ships curated plugins that pass Doctor's checks.
 ## What Doctor Does
 
 - **Validate** — checks `plugin.json`, `mcp.json`, and `SKILL.md` files against
-  the official Agent Plugins v1.0.0 specification
+  the Agent Plugins 1.0.0 and 1.1.0 schemas
 - **Diagnose** — explains what is wrong and why, with stable diagnostic codes
 - **Safely fix** — applies 12 automatic fixes for common issues; preview every
   change with `--dry-run` first
@@ -87,7 +87,7 @@ with verified clients, and provides safe automatic fixes.
 
 ## Features
 
-- **Specification Validation** — Validates plugin.json, mcp.json, and SKILL.md files against the official Agent Plugins v1.0.0 specification
+- **Specification Validation** — Validates plugin.json, mcp.json, and SKILL.md files against the Agent Plugins 1.0.0 and 1.1.0 schemas
 - **Security Auditing** — Detects embedded secrets, path traversal, and symlink escapes
 - **Compatibility Checking** — Checks compatibility with VS Code, Cursor, GitHub Copilot, ChatGPT & Codex, and Kiro
 - **Safe Auto-Fixes** — 12 automatic fixes for common issues like formatting, missing fields, and naming mismatches
@@ -167,11 +167,23 @@ monorepo. See [docs/SDK.md](https://github.com/HiAi-gg/agent-plugins-doctor/blob
 
 ## Supported Specifications
 
-- Agent Plugins v1.0.0
+- Agent Plugins 1.0.0 and [1.1.0](https://github.com/agentplugins/agent-plugins-spec/blob/main/spec/1.1.0.md) in this source tree. Published 0.0.7 targets 1.0.0.
 - Agent Skills (via agentskills.io)
 - MCP (Model Context Protocol)
 
+### Checking 1.1.0 locally
+
+After installing dependencies and running `bun run build` in this repository:
+
+```sh
+bun packages/cli/bin/agent-plugins-doctor check ./path/to/plugin --json
+```
+
+Read `plugin.specVersion`, `diagnostics` and `summary.counts` even on validation failure. DOC-8001 identifies invalid portable hooks.json, DOC-3007 covers MCP document errors including a version mismatch. A broken component does not suppress diagnostics for the others. Validation uses bundled schemas and never executes hooks. A successful schema check does not establish client runtime support.
+
 ## Supported Clients
+
+The compatibility profiles below describe the 1.0.0 baseline. They do not certify 1.1.0 hook support.
 
 | Client          | Skills | MCP stdio | MCP Streamable HTTP | MCP SSE |
 | --------------- | ------ | --------- | ------------------- | ------- |
@@ -259,7 +271,7 @@ See [CONTRIBUTING.md](https://github.com/HiAi-gg/agent-plugins-doctor/blob/main/
 
 ## License
 
-MIT © HiAI
+MIT © HiAi
 
 ## Links
 

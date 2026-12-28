@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Validate 1.1.0 manifests, MCP and hooks locally. Report invalid portable hooks as DOC-8001.
+
 ## [0.0.7] - 2026-09-03
 
 ### Added

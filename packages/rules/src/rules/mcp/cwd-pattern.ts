@@ -20,7 +20,7 @@ export const cwdPatternRule: Rule = {
   name: 'stdio cwd pattern',
   category: 'mcp',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'stdio cwd must start with "./", "${PLUGIN_ROOT}", or "${PLUGIN_DATA}".',
   enabledByDefault: true,

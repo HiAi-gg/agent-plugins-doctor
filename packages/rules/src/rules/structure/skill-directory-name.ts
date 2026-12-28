@@ -19,7 +19,7 @@ export const skillDirectoryNameRule: Rule = {
   name: 'Skill directory name',
   category: 'structure',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'Skill directories under skills/ must be named after the skill, using the skill-name pattern.',
   enabledByDefault: true,

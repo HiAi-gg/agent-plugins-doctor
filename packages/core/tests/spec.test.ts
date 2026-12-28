@@ -177,7 +177,7 @@ describe('spec version registry', () => {
     expect(spec?.compatibilityMaxLength).toBe(500);
     expect(spec?.supportedComponentTypes).toEqual(['skills', 'mcp']);
     expect(getSpecVersion('0.9.0')).toBeNull();
-    expect(getSpecVersion('1.1.0')).toBeNull();
+    expect(getSpecVersion('1.1.0')?.version).toBe('1.1.0');
   });
 
   test('registry values are wired to the v1 constants', () => {

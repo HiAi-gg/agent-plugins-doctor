@@ -91,7 +91,7 @@ export const duplicateFrontmatterRule: Rule = {
   name: 'Duplicate frontmatter',
   category: 'format',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'SKILL.md must not contain duplicate YAML frontmatter blocks. ' +
     'gray-matter only parses the first block; additional blocks are silently accepted.',

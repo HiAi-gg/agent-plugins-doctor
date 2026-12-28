@@ -36,7 +36,8 @@
   "types": "./dist/index.d.ts",
   "files": [
     "bin/",
-    "dist/"
+    "dist/",
+    "SCHEMA-LICENSE.txt"
   ],
   "engines": {
     "node": ">=18.0.0"

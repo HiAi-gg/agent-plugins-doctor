@@ -34,7 +34,7 @@ export const namePatternRule: Rule = {
   name: 'Plugin name pattern',
   category: 'spec',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'Plugin names are 1-64 chars of lowercase alphanumerics, hyphens and periods; no consecutive separators, no leading/trailing separator.',
   enabledByDefault: true,

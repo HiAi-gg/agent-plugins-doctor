@@ -36,7 +36,7 @@ export const allowedToolsFormatRule: Rule = {
   name: 'Skill allowed-tools format',
   category: 'skills',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'allowed-tools must be a space-separated string of tool names (Agent Skills spec); YAML lists are a Doctor extension and any other type is an error.',
   enabledByDefault: true,

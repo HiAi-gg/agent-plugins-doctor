@@ -1,3 +1,4 @@
+import { serverBranches11, schemas11, validator11 } from './v11.js';
 import { existsSync, readFileSync } from 'node:fs';
 import type { ErrorObject } from 'ajv';
 import {
@@ -85,7 +86,10 @@ export function parseMcpConfig(filePath: string): McpConfig | undefined {
   //    result decides the failure boundary only; per-server handling always
   //    runs below so schema-valid documents still get the per-server checks
   //    (e.g. stdio command containment).
-  const validate = getMcpConfigValidator();
+  const validate =
+    (data as { $schema?: unknown } | null)?.$schema === schemas11.mcp.$id
+      ? validator11('mcp')
+      : getMcpConfigValidator();
   if (!validate(data)) {
     // 4. Failure boundary: top-level violations disable MCP for the plugin
     //    (§7.2.2 rule 2). Violations inside a server entry are isolated and
@@ -109,7 +113,10 @@ export function parseMcpConfig(filePath: string): McpConfig | undefined {
     $schema: string;
     mcpServers: Record<string, unknown>;
   };
-  const branches = getServerBranchValidators();
+  const branches =
+    config.$schema === schemas11.mcp.$id
+      ? serverBranches11()
+      : getServerBranchValidators();
   const mcpServers: Record<string, McpServer | null> = {};
   const serverDiagnostics: Diagnostic[] = [];
   for (const [name, server] of Object.entries(config.mcpServers)) {

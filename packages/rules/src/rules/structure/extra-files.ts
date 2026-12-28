@@ -13,6 +13,7 @@ const CODE = 'DOC-5003';
 const EXPECTED_ENTRIES = new Set([
   'plugin.json',
   'mcp.json',
+  'hooks.json',
   'skills',
   'docs',
   'README.md',
@@ -67,7 +68,7 @@ export const extraFilesRule: Rule = {
   name: 'Extra files at root',
   category: 'structure',
   severity: 'info',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'Report unexpected files at the plugin root that are not part of the plugin structure.',
   enabledByDefault: true,

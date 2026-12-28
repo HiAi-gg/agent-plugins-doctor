@@ -23,7 +23,7 @@ export const bodySizeRule: Rule = {
   name: 'Skill body size',
   category: 'skills',
   severity: 'warning',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description: `SKILL.md bodies should stay under ${BODY_TOKEN_LIMIT} tokens (recommendation).`,
   enabledByDefault: true,
 

@@ -24,7 +24,7 @@ export const pathTraversalRule: Rule = {
   name: 'Path traversal',
   category: 'security',
   severity: 'critical',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'File references must stay inside the plugin root; parent traversal and absolute paths are denied.',
   enabledByDefault: true,

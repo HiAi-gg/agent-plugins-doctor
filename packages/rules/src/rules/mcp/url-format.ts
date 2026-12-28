@@ -13,7 +13,7 @@ export const urlFormatRule: Rule = {
   name: 'Remote server URL format',
   category: 'mcp',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'Remote MCP server URLs must be absolute http/https URLs without userinfo or fragments.',
   enabledByDefault: true,

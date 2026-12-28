@@ -33,12 +33,23 @@ const specVersions: Record<string, SpecVersion> = {
   },
 };
 
+specVersions['1.1.0'] = {
+  ...specVersions['1.0.0'],
+  version: '1.1.0',
+  pluginSchemaUrl: 'https://agent-plugins.org/schemas/1.1.0/plugin.schema.json',
+  mcpSchemaUrl: 'https://agent-plugins.org/schemas/1.1.0/mcp.schema.json',
+  supportedComponentTypes: [...v1.SUPPORTED_COMPONENT_TYPES, 'hooks'],
+};
+
 export function resolveSpecVersion(schemaUrl: string): SpecVersion | null {
   // Map schema URLs to versions
   if (schemaUrl === v1.PLUGIN_SCHEMA_URL || schemaUrl === v1.MCP_SCHEMA_URL) {
     return specVersions['1.0.0'];
   }
-  return null;
+  const next = specVersions['1.1.0'];
+  return schemaUrl === next.pluginSchemaUrl || schemaUrl === next.mcpSchemaUrl
+    ? next
+    : null;
 }
 
 export function getSpecVersion(version: string): SpecVersion | null {

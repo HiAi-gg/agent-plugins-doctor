@@ -30,7 +30,7 @@ export const unknownFieldsRule: Rule = {
   name: 'Unknown manifest fields',
   category: 'spec',
   severity: 'warning',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'Unknown top-level fields in plugin.json are reported and ignored (§5.2).',
   enabledByDefault: true,
@@ -41,7 +41,14 @@ export const unknownFieldsRule: Rule = {
     const source = isRecord(raw)
       ? raw
       : (ctx.plugin.manifest as unknown as Record<string, unknown>);
-    const unknown = Object.keys(source).filter((key) => !PERMITTED.has(key));
+    const unknown = Object.keys(source).filter(
+      (key) =>
+        !PERMITTED.has(key) &&
+        !(
+          ctx.plugin.specVersion === '1.1.0' &&
+          ['displayName', 'privacyPolicyUrl', 'termsOfServiceUrl'].includes(key)
+        ),
+    );
     return unknown.map((field) =>
       makeDiagnostic(
         CODE,

@@ -19,7 +19,7 @@ export const symlinkEscapeRule: Rule = {
   name: 'Symlink escape',
   category: 'security',
   severity: 'critical',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'No component directory may be a symlink that resolves outside the plugin root.',
   enabledByDefault: true,

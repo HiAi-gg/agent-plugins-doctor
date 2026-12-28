@@ -55,7 +55,7 @@ export const secretDetectionRule: Rule = {
   name: 'Secret detection',
   category: 'security',
   severity: 'critical',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description:
     'Detect API keys, tokens, private keys, passwords, and credential-bearing database URLs in env, headers, and manifest fields.',
   enabledByDefault: true,

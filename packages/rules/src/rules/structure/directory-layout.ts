@@ -14,7 +14,7 @@ export const directoryLayoutRule: Rule = {
   name: 'Directory layout',
   category: 'structure',
   severity: 'error',
-  supportedSpecVersions: ['1.0.0'],
+  supportedSpecVersions: ['1.0.0', '1.1.0'],
   description: 'plugin.json must exist at the plugin root.',
   enabledByDefault: true,
   requiresPlugin: false,
